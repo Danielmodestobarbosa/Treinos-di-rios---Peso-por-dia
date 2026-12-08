@@ -1,3 +1,4 @@
+
 /* =========================================================
    CONFIGURAÇÃO DOS TREINOS
 ========================================================= */
@@ -5,186 +6,59 @@
 const treinos = {
 
     1: {
-
         nome: "Quadríceps",
-
         exercicios: [
-
-            {
-                id: "leg_press",
-                nome: "Leg Press"
-            },
-
-            {
-                id: "agachamento_hack",
-                nome: "Agachamento hack ou smith"
-            },
-
-            {
-                id: "cadeira_extensora",
-                nome: "Cadeira extensora"
-            },
-
-            {
-                id: "afundo",
-                nome: "Afundo"
-            },
-
-            {
-                id: "panturrilha",
-                nome: "Panturrilha"
-            }
-
+            { id: "leg_press", nome: "Leg Press" },
+            { id: "agachamento_hack", nome: "Agachamento hack ou smith" },
+            { id: "cadeira_extensora", nome: "Cadeira extensora" },
+            { id: "afundo", nome: "Afundo" },
+            { id: "panturrilha", nome: "Panturrilha" }
         ]
     },
-
 
     2: {
-
         nome: "Ombro e Tríceps",
-
         exercicios: [
-
-            {
-                id: "desenvolvimento_maquina",
-                nome: "Desenvolvimento máquina"
-            },
-
-            {
-                id: "elevacao_lateral",
-                nome: "Elevação lateral"
-            },
-
-            {
-                id: "crucifixo_invertido",
-                nome: "Crucifixo invertido máquina"
-            },
-
-            {
-                id: "triceps_corda",
-                nome: "Tríceps corda"
-            },
-
-            {
-                id: "triceps_frances",
-                nome: "Tríceps francês"
-            }
-
+            { id: "desenvolvimento_maquina", nome: "Desenvolvimento máquina" },
+            { id: "elevacao_lateral", nome: "Elevação lateral" },
+            { id: "crucifixo_invertido", nome: "Crucifixo invertido máquina" },
+            { id: "triceps_corda", nome: "Tríceps corda" },
+            { id: "triceps_frances", nome: "Tríceps francês" }
         ]
     },
-
 
     3: {
-
         nome: "Glúteo",
-
         exercicios: [
-
-            {
-                id: "elevacao_pelvica",
-                nome: "Elevação pélvica"
-            },
-
-            {
-                id: "abdutora",
-                nome: "Abdutora"
-            },
-
-            {
-                id: "bulgaro",
-                nome: "Búlgaro"
-            },
-
-            {
-                id: "coice_polia",
-                nome: "Coice da polia"
-            },
-
-            {
-                id: "agachamento_sumo",
-                nome: "Agachamento sumo"
-            }
-
+            { id: "elevacao_pelvica", nome: "Elevação pélvica" },
+            { id: "abdutora", nome: "Abdutora" },
+            { id: "bulgaro", nome: "Búlgaro" },
+            { id: "coice_polia", nome: "Coice da polia" },
+            { id: "agachamento_sumo", nome: "Agachamento sumo" }
         ]
     },
-
 
     4: {
-
         nome: "Costas e Bíceps",
-
         exercicios: [
-
-            {
-                id: "puxada_aberta",
-                nome: "Puxada aberta"
-            },
-
-            {
-                id: "puxada_fechada",
-                nome: "Puxada fechada"
-            },
-
-            {
-                id: "remada_maquina",
-                nome: "Remada máquina"
-            },
-
-            {
-                id: "remada_baixa",
-                nome: "Remada baixa"
-            },
-
-            {
-                id: "rosca_martelo",
-                nome: "Rosca martelo"
-            },
-
-            {
-                id: "rosca_direta",
-                nome: "Rosca direta barra"
-            }
-
+            { id: "puxada_aberta", nome: "Puxada aberta" },
+            { id: "puxada_fechada", nome: "Puxada fechada" },
+            { id: "remada_maquina", nome: "Remada máquina" },
+            { id: "remada_baixa", nome: "Remada baixa" },
+            { id: "rosca_martelo", nome: "Rosca martelo" },
+            { id: "rosca_direta", nome: "Rosca direta barra" }
         ]
     },
 
-
     5: {
-
         nome: "Leg Day",
-
         exercicios: [
-
-            {
-                id: "elevacao_pelvica",
-                nome: "Elevação pélvica"
-            },
-
-            {
-                id: "leg_press",
-                nome: "Leg Press"
-            },
-
-            {
-                id: "cadeira_flexora",
-                nome: "Cadeira flexora"
-            },
-
-            {
-                id: "mesa_flexora",
-                nome: "Mesa flexora"
-            },
-
-            {
-                id: "cadeira_flexora_2",
-                nome: "Cadeira flexora (2)"
-            },
-
-            {
-                id: "abdutora",
-                nome: "Abdutora"
-            }
-
+            { id: "elevacao_pelvica", nome: "Elevação pélvica" },
+            { id: "leg_press", nome: "Leg Press" },
+            { id: "cadeira_flexora", nome: "Cadeira flexora" },
+            { id: "mesa_flexora", nome: "Mesa flexora" },
+            { id: "cadeira_flexora_2", nome: "Cadeira flexora (2)" },
+            { id: "abdutora", nome: "Abdutora" }
         ]
     }
 
@@ -195,454 +69,110 @@ const treinos = {
    VARIÁVEIS
 ========================================================= */
 
-let dataAtual = new Date();
+const CHAVE_ARMAZENAMENTO = "treinos_semana_fixa";
 
-let diaSelecionado = dataAtual.getDay();
+const nomesDias = {
+    1: "Segunda-feira",
+    2: "Terça-feira",
+    3: "Quarta-feira",
+    4: "Quinta-feira",
+    5: "Sexta-feira"
+};
 
-let dataSelecionada = new Date();
+const hoje = new Date().getDay();
+
+let diaSelecionado = hoje >= 1 && hoje <= 5 ? hoje : 1;
 
 let grafico = null;
-
-
-/*
-   Se hoje for sábado ou domingo,
-   começa mostrando segunda-feira.
-*/
-
-if (
-    diaSelecionado === 0 ||
-    diaSelecionado === 6
-) {
-
-    diaSelecionado = 1;
-
-}
 
 
 /* =========================================================
    ELEMENTOS
 ========================================================= */
 
-const mesAtual =
-    document.getElementById(
-        "mesAtual"
-    );
-
-
-const datasTreino =
-    document.getElementById(
-        "datasTreino"
-    );
-
-
 const listaExercicios =
-    document.getElementById(
-        "listaExercicios"
-    );
-
+    document.getElementById("listaExercicios");
 
 const nomeTreino =
-    document.getElementById(
-        "nomeTreino"
-    );
+    document.getElementById("nomeTreino");
 
-
-const dataSelecionadaElemento =
-    document.getElementById(
-        "dataSelecionada"
-    );
-
+const diaSelecionadoElemento =
+    document.getElementById("diaSelecionado");
 
 const totalTreinos =
-    document.getElementById(
-        "totalTreinos"
-    );
-
+    document.getElementById("totalTreinos");
 
 const totalExercicios =
-    document.getElementById(
-        "totalExercicios"
-    );
-
+    document.getElementById("totalExercicios");
 
 const maiorPeso =
-    document.getElementById(
-        "maiorPeso"
-    );
-
+    document.getElementById("maiorPeso");
 
 const selectExercicio =
-    document.getElementById(
-        "selectExercicio"
-    );
-
+    document.getElementById("selectExercicio");
 
 const primeiroPeso =
-    document.getElementById(
-        "primeiroPeso"
-    );
-
+    document.getElementById("primeiroPeso");
 
 const ultimoPeso =
-    document.getElementById(
-        "ultimoPeso"
-    );
-
+    document.getElementById("ultimoPeso");
 
 const evolucaoPeso =
-    document.getElementById(
-        "evolucaoPeso"
-    );
-
-
-const historico =
-    document.getElementById(
-        "historico"
-    );
+    document.getElementById("evolucaoPeso");
 
 
 /* =========================================================
-   FORMATAR DATA
+   CARREGAR E SALVAR DADOS
 ========================================================= */
 
-function formatarData(data) {
-
-    const ano =
-        data.getFullYear();
-
-    const mes =
-        String(
-            data.getMonth() + 1
-        ).padStart(2, "0");
-
-    const dia =
-        String(
-            data.getDate()
-        ).padStart(2, "0");
-
-
-    return `${ano}-${mes}-${dia}`;
-}
-
-
-/* =========================================================
-   FORMATAR DATA BRASILEIRA
-========================================================= */
-
-function formatarDataBR(data) {
-
-    return data.toLocaleDateString(
-        "pt-BR",
-        {
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        }
-    );
-}
-
-
-/* =========================================================
-   CHAVE DO MÊS
-========================================================= */
-
-function obterChaveMes(data) {
-
-    const ano =
-        data.getFullYear();
-
-    const mes =
-        String(
-            data.getMonth() + 1
-        ).padStart(2, "0");
-
-
-    return `treinos_${ano}_${mes}`;
-}
-
-
-/* =========================================================
-   CARREGAR DADOS
-========================================================= */
-
-function carregarDadosMes() {
-
-    const chave =
-        obterChaveMes(
-            dataAtual
-        );
-
-
-    const dados =
-        localStorage.getItem(
-            chave
-        );
-
-
-    if (!dados) {
-
-        return {};
-    }
-
+function carregarDados() {
 
     try {
 
-        return JSON.parse(
-            dados
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE_ARMAZENAMENTO)
         );
+
+        return dados && typeof dados === "object"
+            ? dados
+            : {};
 
     } catch {
 
         return {};
+
     }
+
 }
 
 
-/* =========================================================
-   SALVAR DADOS
-========================================================= */
-
-function salvarDadosMes(dados) {
-
-    const chave =
-        obterChaveMes(
-            dataAtual
-        );
-
+function salvarDados(dados) {
 
     localStorage.setItem(
-        chave,
+        CHAVE_ARMAZENAMENTO,
         JSON.stringify(dados)
     );
+
 }
 
 
 /* =========================================================
-   VERIFICAR HOJE
-========================================================= */
-
-function ehHoje(data) {
-
-    const hoje =
-        new Date();
-
-
-    return (
-        hoje.getFullYear() ===
-            data.getFullYear() &&
-
-        hoje.getMonth() ===
-            data.getMonth() &&
-
-        hoje.getDate() ===
-            data.getDate()
-    );
-}
-
-
-/* =========================================================
-   MOSTRAR MÊS
-========================================================= */
-
-function atualizarNomeMes() {
-
-    mesAtual.textContent =
-        dataAtual.toLocaleDateString(
-            "pt-BR",
-            {
-                month: "long",
-                year: "numeric"
-            }
-        );
-}
-
-
-/* =========================================================
-   BOTÕES SEGUNDA/TERÇA...
+   ATUALIZAR BOTÕES DA SEMANA
 ========================================================= */
 
 function atualizarBotoesSemana() {
 
-    const botoes =
-        document.querySelectorAll(
-            ".btn-dia"
+    document.querySelectorAll(".btn-dia").forEach(botao => {
+
+        const dia = Number(botao.dataset.dia);
+
+        botao.classList.toggle(
+            "ativo",
+            dia === diaSelecionado
         );
 
+    });
 
-    botoes.forEach(
-        botao => {
-
-            const dia =
-                parseInt(
-                    botao.dataset.dia
-                );
-
-
-            botao.classList.toggle(
-                "ativo",
-                dia === diaSelecionado
-            );
-
-        }
-    );
-}
-
-
-/* =========================================================
-   GERAR DATAS DO DIA SELECIONADO
-========================================================= */
-
-function gerarDatasDoDia() {
-
-    datasTreino.innerHTML = "";
-
-
-    const ano =
-        dataAtual.getFullYear();
-
-    const mes =
-        dataAtual.getMonth();
-
-
-    const ultimoDia =
-        new Date(
-            ano,
-            mes + 1,
-            0
-        ).getDate();
-
-
-    for (
-        let dia = 1;
-        dia <= ultimoDia;
-        dia++
-    ) {
-
-        const data =
-            new Date(
-                ano,
-                mes,
-                dia
-            );
-
-
-        if (
-            data.getDay() !==
-            diaSelecionado
-        ) {
-
-            continue;
-        }
-
-
-        const botao =
-            document.createElement(
-                "button"
-            );
-
-
-        botao.className =
-            "btn-data";
-
-
-        botao.textContent =
-            data.toLocaleDateString(
-                "pt-BR",
-                {
-                    day: "2-digit",
-                    month: "2-digit"
-                }
-            );
-
-
-        if (
-            ehHoje(data)
-        ) {
-
-            botao.classList.add(
-                "hoje"
-            );
-        }
-
-
-        if (
-            formatarData(data) ===
-            formatarData(dataSelecionada)
-        ) {
-
-            botao.classList.add(
-                "ativo"
-            );
-        }
-
-
-        botao.addEventListener(
-            "click",
-            function () {
-
-                dataSelecionada =
-                    new Date(data);
-
-                renderizarTudoDoDia();
-
-            }
-        );
-
-
-        datasTreino.appendChild(
-            botao
-        );
-    }
-
-
-    /* Se não houver data selecionada
-       para este dia, seleciona a primeira */
-
-    const datas =
-        datasTreino.querySelectorAll(
-            ".btn-data"
-        );
-
-
-    if (
-        datas.length > 0 &&
-        !Array.from(datas)
-            .some(
-                botao =>
-                    botao.classList.contains(
-                        "ativo"
-                    )
-            )
-    ) {
-
-        const primeiroDia =
-            new Date(
-                ano,
-                mes,
-                1
-            );
-
-
-        while (
-            primeiroDia.getDay() !==
-            diaSelecionado
-        ) {
-
-            primeiroDia.setDate(
-                primeiroDia.getDate() + 1
-            );
-        }
-
-
-        dataSelecionada =
-            primeiroDia;
-
-
-        gerarDatasDoDia();
-
-        renderizarTreino();
-    }
 }
 
 
@@ -652,153 +182,98 @@ function gerarDatasDoDia() {
 
 function renderizarTreino() {
 
-    const diaSemana =
-        dataSelecionada.getDay();
+    const treino = treinos[diaSelecionado];
 
+    nomeTreino.textContent = treino.nome;
 
-    const treino =
-        treinos[diaSemana];
-
-
-    if (!treino) {
-
-        nomeTreino.textContent =
-            "Descanso";
-
-        listaExercicios.innerHTML = "";
-
-        return;
-    }
-
-
-    nomeTreino.textContent =
-        treino.nome;
-
-
-    dataSelecionadaElemento.textContent =
-        formatarDataBR(
-            dataSelecionada
-        );
-
-
-    const dados =
-        carregarDadosMes();
-
-
-    const data =
-        formatarData(
-            dataSelecionada
-        );
-
-
-    const registros =
-        dados[data] || {};
-
+    diaSelecionadoElemento.textContent =
+        nomesDias[diaSelecionado];
 
     listaExercicios.innerHTML = "";
 
+    const dados = carregarDados();
 
-    treino.exercicios.forEach(
-        exercicio => {
-
-            const registro =
-                registros[
-                    exercicio.id
-                ] || {};
+    const registrosDoDia =
+        dados[diaSelecionado] || {};
 
 
-            const tr =
-                document.createElement(
-                    "tr"
-                );
+    treino.exercicios.forEach(exercicio => {
+
+        const registro =
+            registrosDoDia[exercicio.id] || {};
+
+        const tr = document.createElement("tr");
 
 
-            tr.innerHTML = `
+        const tdNome = document.createElement("td");
 
-                <td>
+        const nome = document.createElement("div");
 
-                    <div class="nome-exercicio">
+        nome.className = "nome-exercicio";
 
-                        ${exercicio.nome}
+        nome.textContent = exercicio.nome;
 
-                    </div>
-
-                </td>
+        tdNome.appendChild(nome);
 
 
-                <td>
+        const tdPeso = document.createElement("td");
 
-                    <input
+        const inputPeso = document.createElement("input");
 
-                        type="number"
+        inputPeso.type = "number";
+        inputPeso.min = "0";
+        inputPeso.step = "0.5";
+        inputPeso.className = "input-peso";
+        inputPeso.placeholder = "0";
+        inputPeso.value = registro.peso || "";
 
-                        min="0"
+        inputPeso.dataset.exercicio = exercicio.id;
+        inputPeso.dataset.campo = "peso";
 
-                        step="0.5"
-
-                        class="input-peso"
-
-                        placeholder="0"
-
-                        value="${registro.peso || ""}"
-
-                        data-exercicio="${exercicio.id}"
-
-                        data-campo="peso"
-
-                    >
-
-                </td>
+        tdPeso.appendChild(inputPeso);
 
 
-                <td>
+        const tdRepeticoes = document.createElement("td");
 
-                    <input
+        const inputRepeticoes = document.createElement("input");
 
-                        type="text"
+        inputRepeticoes.type = "text";
+        inputRepeticoes.className = "input-repeticoes";
+        inputRepeticoes.placeholder = "Ex: 4 x 10";
+        inputRepeticoes.value = registro.repeticoes || "";
 
-                        class="input-repeticoes"
+        inputRepeticoes.dataset.exercicio = exercicio.id;
+        inputRepeticoes.dataset.campo = "repeticoes";
 
-                        placeholder="Ex: 4 x 10"
-
-                        value="${registro.repeticoes || ""}"
-
-                        data-exercicio="${exercicio.id}"
-
-                        data-campo="repeticoes"
-
-                    >
-
-                </td>
+        tdRepeticoes.appendChild(inputRepeticoes);
 
 
-                <td>
+        const tdAcao = document.createElement("td");
 
-                    <button
+        const botaoLimpar = document.createElement("button");
 
-                        class="btn-limpar"
+        botaoLimpar.type = "button";
+        botaoLimpar.className = "btn-limpar";
+        botaoLimpar.dataset.exercicio = exercicio.id;
+        botaoLimpar.textContent = "Limpar";
 
-                        data-exercicio="${exercicio.id}"
-
-                    >
-
-                        Limpar
-
-                    </button>
-
-                </td>
-
-            `;
+        tdAcao.appendChild(botaoLimpar);
 
 
-            listaExercicios.appendChild(
-                tr
-            );
-        }
-    );
+        tr.append(
+            tdNome,
+            tdPeso,
+            tdRepeticoes,
+            tdAcao
+        );
+
+        listaExercicios.appendChild(tr);
+
+    });
 
 
-    adicionarEventos();
+    adicionarEventosDosCampos();
+
 }
 
 
@@ -806,56 +281,39 @@ function renderizarTreino() {
    EVENTOS DOS CAMPOS
 ========================================================= */
 
-function adicionarEventos() {
+function adicionarEventosDosCampos() {
 
-    const inputs =
-        document.querySelectorAll(
-            "[data-campo]"
-        );
+    listaExercicios.querySelectorAll("[data-campo]")
+        .forEach(input => {
 
+            input.addEventListener("input", () => {
 
-    inputs.forEach(
-        input => {
+                salvarCampo(
+                    diaSelecionado,
+                    input.dataset.exercicio,
+                    input.dataset.campo,
+                    input.value
+                );
 
-            input.addEventListener(
-                "input",
-                function () {
+            });
 
-                    salvarCampo(
-                        this.dataset.exercicio,
-                        this.dataset.campo,
-                        this.value
-                    );
-
-                }
-            );
-
-        }
-    );
+        });
 
 
-    const botoes =
-        document.querySelectorAll(
-            ".btn-limpar"
-        );
+    listaExercicios.querySelectorAll(".btn-limpar")
+        .forEach(botao => {
 
+            botao.addEventListener("click", () => {
 
-    botoes.forEach(
-        botao => {
+                limparExercicio(
+                    diaSelecionado,
+                    botao.dataset.exercicio
+                );
 
-            botao.addEventListener(
-                "click",
-                function () {
+            });
 
-                    limparExercicio(
-                        this.dataset.exercicio
-                    );
+        });
 
-                }
-            );
-
-        }
-    );
 }
 
 
@@ -863,58 +321,26 @@ function adicionarEventos() {
    SALVAR CAMPO
 ========================================================= */
 
-function salvarCampo(
-    exercicioId,
-    campo,
-    valor
-) {
+function salvarCampo(dia, exercicioId, campo, valor) {
 
-    const dados =
-        carregarDadosMes();
+    const dados = carregarDados();
 
-
-    const data =
-        formatarData(
-            dataSelecionada
-        );
-
-
-    if (
-        !dados[data]
-    ) {
-
-        dados[data] = {};
+    if (!dados[dia]) {
+        dados[dia] = {};
     }
 
-
-    if (
-        !dados[data][exercicioId]
-    ) {
-
-        dados[data][exercicioId] = {};
+    if (!dados[dia][exercicioId]) {
+        dados[dia][exercicioId] = {};
     }
 
+    dados[dia][exercicioId][campo] = valor;
 
-    dados[data][exercicioId][campo] =
-        valor;
-
-
-    salvarDadosMes(
-        dados
-    );
-
+    salvarDados(dados);
 
     atualizarResumo();
 
-    atualizarHistorico();
-
-    atualizarExercicios();
-
     atualizarGrafico();
 
-    /* Atualiza somente a aparência das datas */
-
-    gerarDatasDoDia();
 }
 
 
@@ -922,56 +348,24 @@ function salvarCampo(
    LIMPAR EXERCÍCIO
 ========================================================= */
 
-function limparExercicio(
-    exercicioId
-) {
+function limparExercicio(dia, exercicioId) {
 
-    const dados =
-        carregarDadosMes();
+    const dados = carregarDados();
 
+    if (dados[dia]) {
 
-    const data =
-        formatarData(
-            dataSelecionada
-        );
+        delete dados[dia][exercicioId];
 
+        if (Object.keys(dados[dia]).length === 0) {
+            delete dados[dia];
+        }
 
-    if (
-        dados[data] &&
-        dados[data][exercicioId]
-    ) {
-
-        delete dados[data][
-            exercicioId
-        ];
     }
 
+    salvarDados(dados);
 
-    if (
-        dados[data] &&
-        Object.keys(
-            dados[data]
-        ).length === 0
-    ) {
+    renderizarTudo();
 
-        delete dados[data];
-    }
-
-
-    salvarDadosMes(
-        dados
-    );
-
-
-    renderizarTreino();
-
-    atualizarResumo();
-
-    atualizarHistorico();
-
-    atualizarExercicios();
-
-    atualizarGrafico();
 }
 
 
@@ -979,195 +373,24 @@ function limparExercicio(
    LIMPAR TREINO COMPLETO
 ========================================================= */
 
-document
-    .getElementById(
-        "btnLimparTreino"
-    )
-    .addEventListener(
-        "click",
-        function () {
+function limparTreinoDoDia() {
 
-            const dados =
-                carregarDadosMes();
-
-
-            const data =
-                formatarData(
-                    dataSelecionada
-                );
-
-
-            if (
-                dados[data]
-            ) {
-
-                delete dados[data];
-            }
-
-
-            salvarDadosMes(
-                dados
-            );
-
-
-            renderizarTreino();
-
-            atualizarResumo();
-
-            atualizarHistorico();
-
-            atualizarExercicios();
-
-            atualizarGrafico();
-
-            gerarDatasDoDia();
-
-        }
+    const confirmar = confirm(
+        `Deseja apagar todos os registros de ${nomesDias[diaSelecionado]}?`
     );
 
-
-/* =========================================================
-   SELEÇÃO DOS DIAS DA SEMANA
-========================================================= */
-
-document
-    .querySelectorAll(
-        ".btn-dia"
-    )
-    .forEach(
-        botao => {
-
-            botao.addEventListener(
-                "click",
-                function () {
-
-                    diaSelecionado =
-                        parseInt(
-                            this.dataset.dia
-                        );
-
-
-                    /* Encontrar primeira ocorrência */
-
-                    const ano =
-                        dataAtual.getFullYear();
-
-                    const mes =
-                        dataAtual.getMonth();
-
-
-                    let data =
-                        new Date(
-                            ano,
-                            mes,
-                            1
-                        );
-
-
-                    while (
-                        data.getDay() !==
-                        diaSelecionado
-                    ) {
-
-                        data.setDate(
-                            data.getDate() + 1
-                        );
-                    }
-
-
-                    dataSelecionada =
-                        data;
-
-
-                    renderizarTudoDoDia();
-
-                }
-            );
-
-        }
-    );
-
-
-/* =========================================================
-   MUDAR MÊS
-========================================================= */
-
-document
-    .getElementById(
-        "btnMesAnterior"
-    )
-    .addEventListener(
-        "click",
-        function () {
-
-            dataAtual.setMonth(
-                dataAtual.getMonth() - 1
-            );
-
-
-            selecionarPrimeiraData();
-
-            atualizarTudo();
-
-        }
-    );
-
-
-document
-    .getElementById(
-        "btnMesProximo"
-    )
-    .addEventListener(
-        "click",
-        function () {
-
-            dataAtual.setMonth(
-                dataAtual.getMonth() + 1
-            );
-
-
-            selecionarPrimeiraData();
-
-            atualizarTudo();
-
-        }
-    );
-
-
-/* =========================================================
-   PRIMEIRA DATA DO MÊS
-========================================================= */
-
-function selecionarPrimeiraData() {
-
-    const ano =
-        dataAtual.getFullYear();
-
-    const mes =
-        dataAtual.getMonth();
-
-
-    let data =
-        new Date(
-            ano,
-            mes,
-            1
-        );
-
-
-    while (
-        data.getDay() !==
-        diaSelecionado
-    ) {
-
-        data.setDate(
-            data.getDate() + 1
-        );
+    if (!confirmar) {
+        return;
     }
 
+    const dados = carregarDados();
 
-    dataSelecionada =
-        data;
+    delete dados[diaSelecionado];
+
+    salvarDados(dados);
+
+    renderizarTudo();
+
 }
 
 
@@ -1177,83 +400,58 @@ function selecionarPrimeiraData() {
 
 function atualizarResumo() {
 
-    const dados =
-        carregarDadosMes();
+    const dados = carregarDados();
 
-
-    let quantidadeTreinos = 0;
+    let diasComPeso = 0;
 
     let quantidadeExercicios = 0;
 
     let maior = 0;
 
 
-    Object.values(
-        dados
-    ).forEach(
-        dia => {
+    Object.values(dados).forEach(registrosDoDia => {
 
-            let possuiPeso =
-                false;
+        let diaTemPeso = false;
 
-
-            Object.values(
-                dia
-            ).forEach(
-                registro => {
-
-                    if (
-                        registro.peso !==
-                            undefined &&
-                        registro.peso !== ""
-                    ) {
-
-                        possuiPeso =
-                            true;
-
-
-                        quantidadeExercicios++;
-
-
-                        const peso =
-                            parseFloat(
-                                registro.peso
-                            );
-
-
-                        if (
-                            !isNaN(peso) &&
-                            peso > maior
-                        ) {
-
-                            maior =
-                                peso;
-                        }
-                    }
-                }
-            );
-
+        Object.values(registrosDoDia).forEach(registro => {
 
             if (
-                possuiPeso
+                registro.peso !== undefined &&
+                registro.peso !== ""
             ) {
 
-                quantidadeTreinos++;
+                const peso = Number.parseFloat(registro.peso);
+
+                if (Number.isFinite(peso)) {
+
+                    quantidadeExercicios++;
+
+                    diaTemPeso = true;
+
+                    if (peso > maior) {
+                        maior = peso;
+                    }
+
+                }
+
             }
+
+        });
+
+
+        if (diaTemPeso) {
+            diasComPeso++;
         }
-    );
+
+    });
 
 
-    totalTreinos.textContent =
-        quantidadeTreinos;
+    totalTreinos.textContent = diasComPeso;
 
+    totalExercicios.textContent = quantidadeExercicios;
 
-    totalExercicios.textContent =
-        quantidadeExercicios;
+    maiorPeso.textContent = `${maior} kg`;
 
-
-    maiorPeso.textContent =
-        `${maior} kg`;
 }
 
 
@@ -1263,38 +461,27 @@ function atualizarResumo() {
 
 function obterTodosExercicios() {
 
-    const mapa =
-        new Map();
+    const mapa = new Map();
 
+    Object.values(treinos).forEach(treino => {
 
-    Object.values(
-        treinos
-    ).forEach(
-        treino => {
+        treino.exercicios.forEach(exercicio => {
 
-            treino.exercicios.forEach(
-                exercicio => {
+            if (!mapa.has(exercicio.id)) {
 
-                    if (
-                        !mapa.has(
-                            exercicio.id
-                        )
-                    ) {
+                mapa.set(
+                    exercicio.id,
+                    exercicio
+                );
 
-                        mapa.set(
-                            exercicio.id,
-                            exercicio
-                        );
-                    }
-                }
-            );
-        }
-    );
+            }
 
+        });
 
-    return Array.from(
-        mapa.values()
-    );
+    });
+
+    return Array.from(mapa.values());
+
 }
 
 
@@ -1302,349 +489,37 @@ function obterTodosExercicios() {
    SELECT DE EXERCÍCIOS
 ========================================================= */
 
-function atualizarExercicios() {
+function atualizarSelectExercicios() {
 
-    const valorAtual =
-        selectExercicio.value;
+    const valorAtual = selectExercicio.value;
 
-
-    const exercicios =
-        obterTodosExercicios();
+    selectExercicio.innerHTML =
+        '<option value="">Selecione um exercício</option>';
 
 
-    selectExercicio.innerHTML = `
+    obterTodosExercicios().forEach(exercicio => {
 
-        <option value="">
-            Selecione um exercício
-        </option>
+        const option = document.createElement("option");
 
-    `;
+        option.value = exercicio.id;
 
+        option.textContent = exercicio.nome;
 
-    exercicios.forEach(
-        exercicio => {
+        selectExercicio.appendChild(option);
 
-            const option =
-                document.createElement(
-                    "option"
-                );
-
-
-            option.value =
-                exercicio.id;
-
-
-            option.textContent =
-                exercicio.nome;
-
-
-            selectExercicio.appendChild(
-                option
-            );
-        }
-    );
+    });
 
 
     if (
-        exercicios.some(
-            exercicio =>
-                exercicio.id ===
-                valorAtual
+        obterTodosExercicios().some(
+            exercicio => exercicio.id === valorAtual
         )
     ) {
 
-        selectExercicio.value =
-            valorAtual;
-    }
-}
+        selectExercicio.value = valorAtual;
 
-
-/* =========================================================
-   TODOS OS REGISTROS
-========================================================= */
-
-function obterTodosRegistros() {
-
-    const registros = [];
-
-
-    for (
-        let i = 0;
-        i < localStorage.length;
-        i++
-    ) {
-
-        const chave =
-            localStorage.key(i);
-
-
-        if (
-            !chave ||
-            !chave.startsWith(
-                "treinos_"
-            )
-        ) {
-
-            continue;
-        }
-
-
-        try {
-
-            const dados =
-                JSON.parse(
-                    localStorage.getItem(
-                        chave
-                    )
-                );
-
-
-            Object.entries(
-                dados
-            ).forEach(
-                ([data, exercicios]) => {
-
-                    Object.entries(
-                        exercicios
-                    ).forEach(
-                        ([exercicioId, registro]) => {
-
-                            if (
-                                registro.peso !==
-                                    undefined &&
-                                registro.peso !== ""
-                            ) {
-
-                                const peso =
-                                    parseFloat(
-                                        registro.peso
-                                    );
-
-
-                                if (
-                                    !isNaN(peso)
-                                ) {
-
-                                    registros.push({
-
-                                        data,
-
-                                        exercicioId,
-
-                                        peso
-
-                                    });
-
-                                }
-
-                            }
-
-                        }
-                    );
-
-                }
-            );
-
-
-        } catch {
-
-            console.log(
-                "Erro ao ler histórico."
-            );
-        }
     }
 
-
-    return registros;
-}
-
-
-/* =========================================================
-   GRÁFICO
-========================================================= */
-
-selectExercicio.addEventListener(
-    "change",
-    atualizarGrafico
-);
-
-
-function atualizarGrafico() {
-
-    if (
-        grafico
-    ) {
-
-        grafico.destroy();
-
-        grafico = null;
-    }
-
-
-    const exercicioId =
-        selectExercicio.value;
-
-
-    if (
-        !exercicioId
-    ) {
-
-        limparEstatisticas();
-
-        return;
-    }
-
-
-    const registros =
-        obterTodosRegistros()
-            .filter(
-                registro =>
-                    registro.exercicioId ===
-                    exercicioId
-            )
-            .sort(
-                (a, b) =>
-                    a.data.localeCompare(
-                        b.data
-                    )
-            );
-
-
-    if (
-        registros.length === 0
-    ) {
-
-        limparEstatisticas();
-
-        return;
-    }
-
-
-    const valores =
-        registros.map(
-            registro =>
-                registro.peso
-        );
-
-
-    const labels =
-        registros.map(
-            registro => {
-
-                const partes =
-                    registro.data.split("-");
-
-
-                return `${partes[2]}/${partes[1]}/${partes[0]}`;
-            }
-        );
-
-
-    const primeiro =
-        valores[0];
-
-
-    const ultimo =
-        valores[
-            valores.length - 1
-        ];
-
-
-    const diferenca =
-        ultimo - primeiro;
-
-
-    primeiroPeso.textContent =
-        `${primeiro} kg`;
-
-
-    ultimoPeso.textContent =
-        `${ultimo} kg`;
-
-
-    if (
-        diferenca > 0
-    ) {
-
-        evolucaoPeso.textContent =
-            `+${diferenca} kg`;
-
-    } else {
-
-        evolucaoPeso.textContent =
-            `${diferenca} kg`;
-    }
-
-
-    const canvas =
-        document.getElementById(
-            "graficoEvolucao"
-        );
-
-
-    grafico =
-        new Chart(
-            canvas,
-            {
-
-                type: "line",
-
-                data: {
-
-                    labels,
-
-                    datasets: [
-
-                        {
-
-                            label:
-                                "Peso (kg)",
-
-                            data:
-                                valores,
-
-                            tension:
-                                0.3,
-
-                            fill:
-                                false
-
-                        }
-
-                    ]
-
-                },
-
-
-                options: {
-
-                    responsive: true,
-
-                    maintainAspectRatio:
-                        false,
-
-                    scales: {
-
-                        y: {
-
-                            title: {
-
-                                display:
-                                    true,
-
-                                text:
-                                    "Peso (kg)"
-
-                            }
-
-                        }
-
-                    }
-
-                }
-
-            }
-        );
 }
 
 
@@ -1654,244 +529,204 @@ function atualizarGrafico() {
 
 function limparEstatisticas() {
 
-    primeiroPeso.textContent =
-        "-";
+    primeiroPeso.textContent = "-";
 
-    ultimoPeso.textContent =
-        "-";
+    ultimoPeso.textContent = "-";
 
-    evolucaoPeso.textContent =
-        "-";
+    evolucaoPeso.textContent = "-";
+
 }
 
 
 /* =========================================================
-   HISTÓRICO
+   GRÁFICO
 ========================================================= */
 
-function atualizarHistorico() {
+function atualizarGrafico() {
 
-    historico.innerHTML = "";
+    if (grafico) {
 
+        grafico.destroy();
 
-    const meses = [];
+        grafico = null;
 
-
-    for (
-        let i = 0;
-        i < localStorage.length;
-        i++
-    ) {
-
-        const chave =
-            localStorage.key(i);
-
-
-        if (
-            !chave ||
-            !chave.startsWith(
-                "treinos_"
-            )
-        ) {
-
-            continue;
-        }
-
-
-        const partes =
-            chave.split("_");
-
-
-        if (
-            partes.length !== 3
-        ) {
-
-            continue;
-        }
-
-
-        const ano =
-            parseInt(
-                partes[1]
-            );
-
-
-        const mes =
-            parseInt(
-                partes[2]
-            );
-
-
-        try {
-
-            const dados =
-                JSON.parse(
-                    localStorage.getItem(
-                        chave
-                    )
-                );
-
-
-            const quantidadeDias =
-                Object.keys(
-                    dados
-                ).length;
-
-
-            if (
-                quantidadeDias === 0
-            ) {
-
-                continue;
-            }
-
-
-            meses.push({
-
-                ano,
-
-                mes,
-
-                dias:
-                    quantidadeDias
-
-            });
-
-
-        } catch {
-
-            continue;
-        }
     }
 
 
-    meses.sort(
-        (a, b) => {
+    const exercicioId = selectExercicio.value;
 
-            if (
-                a.ano !== b.ano
-            ) {
+    if (!exercicioId) {
 
-                return b.ano - a.ano;
-            }
-
-
-            return b.mes - a.mes;
-        }
-    );
-
-
-    if (
-        meses.length === 0
-    ) {
-
-        historico.innerHTML = `
-
-            <p>
-                Nenhum treino registrado ainda.
-            </p>
-
-        `;
+        limparEstatisticas();
 
         return;
+
     }
 
 
-    meses.forEach(
-        item => {
+    const dados = carregarDados();
 
-            const data =
-                new Date(
-                    item.ano,
-                    item.mes - 1,
-                    1
-                );
+    const registros = [];
 
 
-            const nome =
-                data.toLocaleDateString(
-                    "pt-BR",
-                    {
-                        month:
-                            "long",
+    Object.keys(treinos).forEach(dia => {
 
-                        year:
-                            "numeric"
-                    }
-                );
+        const registro = dados[dia]?.[exercicioId];
 
+        if (
+            registro &&
+            registro.peso !== undefined &&
+            registro.peso !== ""
+        ) {
 
-            const div =
-                document.createElement(
-                    "div"
-                );
+            const peso = Number.parseFloat(registro.peso);
 
+            if (Number.isFinite(peso)) {
 
-            div.className =
-                "historico-item";
+                registros.push({
+                    dia: Number(dia),
+                    nomeDia: nomesDias[dia],
+                    peso
+                });
 
+            }
 
-            div.innerHTML = `
-
-                <strong>
-                    ${nome}
-                </strong>
-
-                <span>
-                    ${item.dias}
-                    dia(s) registrado(s)
-                </span>
-
-            `;
-
-
-            historico.appendChild(
-                div
-            );
         }
-    );
+
+    });
+
+
+    if (registros.length === 0) {
+
+        limparEstatisticas();
+
+        return;
+
+    }
+
+
+    const primeiro = registros[0].peso;
+
+    const ultimo = registros[registros.length - 1].peso;
+
+    const diferenca = ultimo - primeiro;
+
+
+    primeiroPeso.textContent = `${primeiro} kg`;
+
+    ultimoPeso.textContent = `${ultimo} kg`;
+
+    evolucaoPeso.textContent =
+        `${diferenca > 0 ? "+" : ""}${diferenca.toFixed(1)} kg`;
+
+
+    const canvas = document.getElementById("graficoEvolucao");
+
+
+    grafico = new Chart(canvas, {
+
+        type: "line",
+
+        data: {
+
+            labels: registros.map(registro => registro.nomeDia),
+
+            datasets: [{
+
+                label: "Peso (kg)",
+
+                data: registros.map(registro => registro.peso),
+
+                tension: 0.3,
+
+                fill: false
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    title: {
+
+                        display: true,
+
+                        text: "Peso (kg)"
+
+                    },
+
+                    beginAtZero: false
+
+                }
+
+            }
+
+        }
+
+    });
+
 }
+
+
+/* =========================================================
+   EVENTOS DOS DIAS
+========================================================= */
+
+document.querySelectorAll(".btn-dia").forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        diaSelecionado = Number(botao.dataset.dia);
+
+        renderizarTudo();
+
+    });
+
+});
+
+
+/* =========================================================
+   BOTÃO LIMPAR TREINO
+========================================================= */
+
+document.getElementById("btnLimparTreino")
+    .addEventListener("click", limparTreinoDoDia);
+
+
+/* =========================================================
+   SELECT DO GRÁFICO
+========================================================= */
+
+selectExercicio.addEventListener(
+    "change",
+    atualizarGrafico
+);
 
 
 /* =========================================================
    RENDERIZAR TUDO
 ========================================================= */
 
-function renderizarTudoDoDia() {
+function renderizarTudo() {
 
     atualizarBotoesSemana();
-
-    gerarDatasDoDia();
 
     renderizarTreino();
 
     atualizarResumo();
 
-    atualizarExercicios();
+    atualizarSelectExercicios();
 
     atualizarGrafico();
 
-    atualizarHistorico();
-}
-
-
-function atualizarTudo() {
-
-    atualizarNomeMes();
-
-    atualizarBotoesSemana();
-
-    gerarDatasDoDia();
-
-    renderizarTreino();
-
-    atualizarResumo();
-
-    atualizarExercicios();
-
-    atualizarHistorico();
-
-    atualizarGrafico();
 }
 
 
@@ -1899,4 +734,4 @@ function atualizarTudo() {
    INICIALIZAÇÃO
 ========================================================= */
 
-atualizarTudo();
+renderizarTudo();

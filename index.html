@@ -1,454 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Planilha de Treinos</title>
 
-    <link
-        rel="stylesheet"
-        href="style.css">
+    <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 </head>
-
 
 <body>
 
-
-<header class="topo">
-
-    <div class="topo-conteudo">
-
-        <h1>💪 Planilha de Treinos</h1>
-
-        <p>
-            Controle seus pesos e acompanhe sua evolução
-        </p>
-
-    </div>
-
-</header>
-
-
-
-<main class="container">
-
-
-    <!-- ==========================================
-         NAVEGAÇÃO DO MÊS
-    =========================================== -->
-
-    <section class="navegacao-mes">
-
-        <button
-            id="btnMesAnterior"
-            class="btn-navegacao">
-
-            ←
-
-        </button>
-
-
-        <h2 id="mesAtual">
-            Setembro 2026
-        </h2>
-
-
-        <button
-            id="btnMesProximo"
-            class="btn-navegacao">
-
-            →
-
-        </button>
-
-    </section>
-
-
-
-    <!-- ==========================================
-         RESUMO
-    =========================================== -->
-
-    <section class="resumo">
-
-
-        <div class="card-resumo">
-
-            <span>
-                Treinos registrados
-            </span>
-
-            <strong id="totalTreinos">
-                0
-            </strong>
-
+    <header class="topo">
+        <div class="topo-conteudo">
+            <h1>💪 Planilha de Treinos</h1>
+            <p>Controle seus pesos e acompanhe sua evolução</p>
         </div>
+    </header>
 
+    <main class="container">
 
+        <!-- RESUMO -->
 
-        <div class="card-resumo">
+        <section class="resumo">
 
-            <span>
-                Exercícios registrados
-            </span>
+            <div class="card-resumo">
+                <span>Dias com pesos registrados</span>
+                <strong id="totalTreinos">0</strong>
+            </div>
 
-            <strong id="totalExercicios">
-                0
-            </strong>
+            <div class="card-resumo">
+                <span>Exercícios com peso registrado</span>
+                <strong id="totalExercicios">0</strong>
+            </div>
 
-        </div>
+            <div class="card-resumo">
+                <span>Maior peso registrado</span>
+                <strong id="maiorPeso">0 kg</strong>
+            </div>
 
+        </section>
 
+        <!-- SELEÇÃO DO DIA -->
 
-        <div class="card-resumo">
+        <section class="card">
 
-            <span>
-                Maior peso
-            </span>
+            <div class="titulo">
+                <div>
+                    <h2>📅 Escolha o dia do treino</h2>
+                    <p>
+                        Selecione um dia da semana para consultar
+                        ou atualizar seus pesos salvos.
+                    </p>
+                </div>
+            </div>
 
-            <strong id="maiorPeso">
-                0 kg
-            </strong>
+            <div id="botoesSemana" class="botoes-semana">
 
-        </div>
+                <button class="btn-dia" data-dia="1" type="button">
+                    Segunda-feira
+                </button>
 
+                <button class="btn-dia" data-dia="2" type="button">
+                    Terça-feira
+                </button>
 
-    </section>
+                <button class="btn-dia" data-dia="3" type="button">
+                    Quarta-feira
+                </button>
 
+                <button class="btn-dia" data-dia="4" type="button">
+                    Quinta-feira
+                </button>
 
-
-    <!-- ==========================================
-         SELEÇÃO DO DIA
-    =========================================== -->
-
-    <section class="card">
-
-
-        <div class="titulo">
-
-            <div>
-
-                <h2>
-                    📅 Escolha o dia do treino
-                </h2>
-
-                <p>
-                    Selecione o dia da semana e depois a data.
-                </p>
+                <button class="btn-dia" data-dia="5" type="button">
+                    Sexta-feira
+                </button>
 
             </div>
 
-        </div>
+        </section>
 
+        <!-- PLANILHA DO TREINO -->
 
+        <section id="treinoCard" class="card treino-card">
 
-        <!-- DIAS DA SEMANA -->
+            <div class="cabecalho-treino">
 
-        <div
-            id="botoesSemana"
-            class="botoes-semana">
+                <div>
+                    <span id="diaSelecionado" class="data-selecionada"></span>
+                    <h2 id="nomeTreino">Selecione um dia</h2>
+                </div>
 
-
-            <button
-                class="btn-dia"
-                data-dia="1">
-
-                Segunda
-
-            </button>
-
-
-            <button
-                class="btn-dia"
-                data-dia="2">
-
-                Terça
-
-            </button>
-
-
-            <button
-                class="btn-dia"
-                data-dia="3">
-
-                Quarta
-
-            </button>
-
-
-            <button
-                class="btn-dia"
-                data-dia="4">
-
-                Quinta
-
-            </button>
-
-
-            <button
-                class="btn-dia"
-                data-dia="5">
-
-                Sexta
-
-            </button>
-
-
-        </div>
-
-
-
-        <!-- DATAS DO DIA -->
-
-        <div
-            id="datasTreino"
-            class="datas-treino">
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ==========================================
-         PLANILHA DO TREINO
-    =========================================== -->
-
-    <section
-        id="treinoCard"
-        class="card treino-card">
-
-
-        <div class="cabecalho-treino">
-
-
-            <div>
-
-                <span
-                    id="dataSelecionada"
-                    class="data-selecionada">
-
-                </span>
-
-
-                <h2 id="nomeTreino">
-                    Selecione um dia
-                </h2>
+                <button
+                    id="btnLimparTreino"
+                    class="btn-limpar-treino"
+                    type="button">
+                    Limpar treino
+                </button>
 
             </div>
 
+            <div class="tabela-simples">
 
-            <button
-                id="btnLimparTreino"
-                class="btn-limpar-treino">
+                <table>
 
-                Limpar treino
+                    <thead>
+                        <tr>
+                            <th>Exercício</th>
+                            <th>Peso (kg)</th>
+                            <th>Séries × Reps</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
 
-            </button>
+                    <tbody id="listaExercicios"></tbody>
 
-
-        </div>
-
-
-
-        <!-- TABELA SIMPLES -->
-
-        <div class="tabela-simples">
-
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            Exercício
-                        </th>
-
-                        <th>
-                            Peso (kg)
-                        </th>
-
-                        <th>
-                            Séries × Reps
-                        </th>
-
-                        <th>
-                            Ação
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody
-                    id="listaExercicios">
-
-                </tbody>
-
-            </table>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ==========================================
-         EVOLUÇÃO
-    =========================================== -->
-
-    <section class="card">
-
-
-        <div class="titulo">
-
-            <div>
-
-                <h2>
-                    📈 Evolução
-                </h2>
-
-                <p>
-                    Acompanhe a evolução de cada exercício.
-                </p>
+                </table>
 
             </div>
 
+        </section>
 
-            <select id="selectExercicio">
+        <!-- EVOLUÇÃO -->
 
-                <option value="">
-                    Selecione um exercício
-                </option>
+        <section class="card">
 
-            </select>
+            <div class="titulo">
 
-        </div>
+                <div>
+                    <h2>📈 Evolução dos pesos</h2>
+                    <p>
+                        Compare os pesos registrados para um exercício
+                        nos diferentes dias da ficha.
+                    </p>
+                </div>
 
-
-
-        <div class="estatisticas">
-
-
-            <div>
-
-                <span>
-                    Primeiro registro
-                </span>
-
-                <strong id="primeiroPeso">
-                    -
-                </strong>
+                <select id="selectExercicio">
+                    <option value="">Selecione um exercício</option>
+                </select>
 
             </div>
 
+            <div class="estatisticas">
 
-            <div>
+                <div>
+                    <span>Primeiro registro na ficha</span>
+                    <strong id="primeiroPeso">-</strong>
+                </div>
 
-                <span>
-                    Último registro
-                </span>
+                <div>
+                    <span>Último registro na ficha</span>
+                    <strong id="ultimoPeso">-</strong>
+                </div>
 
-                <strong id="ultimoPeso">
-                    -
-                </strong>
-
-            </div>
-
-
-            <div>
-
-                <span>
-                    Evolução
-                </span>
-
-                <strong id="evolucaoPeso">
-                    -
-                </strong>
+                <div>
+                    <span>Diferença</span>
+                    <strong id="evolucaoPeso">-</strong>
+                </div>
 
             </div>
 
-
-        </div>
-
-
-
-        <div class="grafico">
-
-            <canvas
-                id="graficoEvolucao">
-            </canvas>
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ==========================================
-         HISTÓRICO
-    =========================================== -->
-
-    <section class="card">
-
-
-        <div class="titulo">
-
-            <div>
-
-                <h2>
-                    📚 Histórico
-                </h2>
-
-                <p>
-                    Meses que possuem registros.
-                </p>
-
+            <div class="grafico">
+                <canvas id="graficoEvolucao"></canvas>
             </div>
 
-        </div>
+        </section>
 
+    </main>
 
-        <div id="historico">
+    <footer>
+        <p>Planilha de Treinos</p>
+    </footer>
 
-        </div>
-
-
-    </section>
-
-
-</main>
-
-
-
-<footer>
-
-    <p>
-        Planilha de Treinos © 2026
-    </p>
-
-</footer>
-
-
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
-
 </html>
